@@ -30,9 +30,11 @@ DEBUG = True
 
 ALLOWED_HOSTS = [
     "chicken-rate-backend.de2.netrun.io",
+    "petroratepk.onrender.com",
 ]
 CSRF_TRUSTED_ORIGINS = [
     "https://chicken-rate-backend.de2.netrun.io",
+    "https://petroratepk.onrender.com",
 ]
 
 SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
