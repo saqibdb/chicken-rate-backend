@@ -34,7 +34,7 @@ ALLOWED_HOSTS = [
 ]
 CSRF_TRUSTED_ORIGINS = [
     "https://chicken-rate-backend.de2.netrun.io",
-    "https://petroratepk.onrender.com",
+    "https://*.onrender.com",
 ]
 
 SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
@@ -167,11 +167,20 @@ YOUTUBE_FETCH_COOLDOWN_SECONDS = int(os.environ.get("YOUTUBE_FETCH_COOLDOWN_SECO
 
 ALLOWED_HOSTS = [
     '.netrun.io',
-    '.onrender.com'
+    '.onrender.com',
     'localhost',
     '127.0.0.1',
     
 ]
+RENDER_EXTERNAL_HOSTNAME = os.environ.get(
+    "RENDER_EXTERNAL_HOSTNAME"
+)
+
+if RENDER_EXTERNAL_HOSTNAME:
+    ALLOWED_HOSTS.append(RENDER_EXTERNAL_HOSTNAME)
+    CSRF_TRUSTED_ORIGINS.append(
+        f"https://{RENDER_EXTERNAL_HOSTNAME}"
+    )
 
 INSTALLED_APPS += [
     "rest_framework",
