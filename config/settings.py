@@ -167,6 +167,7 @@ YOUTUBE_FETCH_COOLDOWN_SECONDS = int(os.environ.get("YOUTUBE_FETCH_COOLDOWN_SECO
 
 ALLOWED_HOSTS = [
     '.netrun.io',
+    '.onrender.com'
     'localhost',
     '127.0.0.1',
     
